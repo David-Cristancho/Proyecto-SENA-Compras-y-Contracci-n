@@ -1,0 +1,97 @@
+<section class="data-page" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DE COMPRAS</p>
+      <h1 id="page-title">Proveedores</h1>
+      <p class="page-description">Consulta los proveedores registrados y su estado.</p>
+    </div>
+    <span class="demo-label">Datos de demostración</span>
+  </div>
+
+  <div class="summary-grid" aria-label="Resumen de proveedores">
+    <article class="summary-card">
+      <span class="summary-label">Total de proveedores</span>
+      <strong>{{ suppliers().length }}</strong>
+      <span class="summary-note">Registros disponibles</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Activos</span>
+      <strong>{{ activeCount() }}</strong>
+      <span class="summary-note">Habilitados para cotizar</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Inactivos</span>
+      <strong>{{ inactiveCount() }}</strong>
+      <span class="summary-note">No disponibles para nuevas compras</span>
+    </article>
+  </div>
+
+  <section class="list-card" aria-labelledby="list-title">
+    <div class="list-card-heading">
+      <div>
+        <h2 id="list-title">Directorio de proveedores</h2>
+        <p>Busca por NIT, nombre, correo o categoría.</p>
+      </div>
+      <span class="result-count">{{ filteredSuppliers().length }} resultados</span>
+    </div>
+
+    <div class="filters">
+      <label class="search-field">
+        <span class="visually-hidden">Buscar proveedores</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar proveedor..."
+          aria-label="Buscar proveedores"
+          (input)="updateSearch($event)"
+        />
+      </label>
+      <label class="status-filter">
+        <span class="visually-hidden">Filtrar por estado</span>
+        <select aria-label="Filtrar proveedores por estado" (change)="updateStatus($event)">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">NIT</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Correo</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (supplier of filteredSuppliers(); track supplier.taxId) {
+            <tr>
+              <td class="record-number">{{ supplier.taxId }}</td>
+              <td>{{ supplier.name }}</td>
+              <td>{{ supplier.email }}</td>
+              <td>{{ supplier.phone }}</td>
+              <td>{{ supplier.category }}</td>
+              <td>
+                <span [class]="'status-badge status-' + statusClass(supplier.status)">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ supplier.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-state" colspan="6">
+                No hay proveedores que coincidan con los filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

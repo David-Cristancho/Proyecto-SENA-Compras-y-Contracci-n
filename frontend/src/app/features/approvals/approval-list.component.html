@@ -1,0 +1,102 @@
+<section class="data-page" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DE COMPRAS</p>
+      <h1 id="page-title">Aprobaciones</h1>
+      <p class="page-description">
+        Consulta las decisiones asociadas a requisiciones y cotizaciones.
+      </p>
+    </div>
+    <span class="demo-label">Datos de demostración</span>
+  </div>
+
+  <div class="summary-grid" aria-label="Resumen de aprobaciones">
+    <article class="summary-card">
+      <span class="summary-label">Total de aprobaciones</span>
+      <strong>{{ approvals().length }}</strong>
+      <span class="summary-note">Solicitudes con seguimiento</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Pendientes</span>
+      <strong>{{ pendingCount() }}</strong>
+      <span class="summary-note">Esperan decisión del responsable</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Resueltas</span>
+      <strong>{{ completedCount() }}</strong>
+      <span class="summary-note">Aprobadas o rechazadas</span>
+    </article>
+  </div>
+
+  <section class="list-card" aria-labelledby="list-title">
+    <div class="list-card-heading">
+      <div>
+        <h2 id="list-title">Historial de aprobaciones</h2>
+        <p>Busca por referencia, solicitante o responsable.</p>
+      </div>
+      <span class="result-count">{{ filteredApprovals().length }} resultados</span>
+    </div>
+
+    <div class="filters">
+      <label class="search-field">
+        <span class="visually-hidden">Buscar aprobaciones</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar aprobación..."
+          aria-label="Buscar aprobaciones"
+          (input)="updateSearch($event)"
+        />
+      </label>
+      <label class="status-filter">
+        <span class="visually-hidden">Filtrar aprobaciones por estado</span>
+        <select aria-label="Filtrar aprobaciones por estado" (change)="updateStatus($event)">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Referencia</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Solicitante</th>
+            <th scope="col">Responsable</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Decisión</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (approval of filteredApprovals(); track approval.id) {
+            <tr>
+              <td class="record-number">{{ approval.reference }}</td>
+              <td>{{ approval.type }}</td>
+              <td>{{ approval.requester }}</td>
+              <td>{{ approval.reviewer }}</td>
+              <td>{{ approval.submittedAt }}</td>
+              <td>
+                <span
+                  [class]="'status-badge status-' + statusClass(approval.status)"
+                  [attr.aria-label]="'Decisión: ' + approval.status"
+                >
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ approval.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-state" colspan="6">
+                No hay aprobaciones que coincidan con los filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

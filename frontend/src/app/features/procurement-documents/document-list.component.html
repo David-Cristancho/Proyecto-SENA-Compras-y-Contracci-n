@@ -1,0 +1,110 @@
+<section class="data-page" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DE COMPRAS</p>
+      <h1 id="page-title">Órdenes y contratos</h1>
+      <p class="page-description">Consulta los documentos emitidos durante el proceso de compra.</p>
+    </div>
+    <span class="demo-label">Datos de demostración</span>
+  </div>
+
+  <div class="summary-grid" aria-label="Resumen de documentos">
+    <article class="summary-card">
+      <span class="summary-label">Documentos</span>
+      <strong>{{ documents().length }}</strong>
+      <span class="summary-note">Órdenes y contratos</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Órdenes de compra</span>
+      <strong>{{ orderCount() }}</strong>
+      <span class="summary-note">Soportes de adquisición</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Contratos</span>
+      <strong>{{ contractCount() }}</strong>
+      <span class="summary-note">Acuerdos asociados a ofertas</span>
+    </article>
+  </div>
+
+  <section class="list-card" aria-labelledby="list-title">
+    <div class="list-card-heading">
+      <div>
+        <h2 id="list-title">Documentos de compra</h2>
+        <p>Filtra por tipo y estado, o busca por número, requisición o proveedor.</p>
+      </div>
+      <span class="result-count">{{ filteredDocuments().length }} resultados</span>
+    </div>
+
+    <div class="filters">
+      <label class="search-field">
+        <span class="visually-hidden">Buscar órdenes y contratos</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar documento..."
+          aria-label="Buscar órdenes y contratos"
+          (input)="updateSearch($event)"
+        />
+      </label>
+      <label class="status-filter">
+        <span class="visually-hidden">Filtrar por tipo de documento</span>
+        <select aria-label="Filtrar por tipo de documento" (change)="updateType($event)">
+          @for (option of typeOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+      <label class="status-filter">
+        <span class="visually-hidden">Filtrar documentos por estado</span>
+        <select aria-label="Filtrar documentos por estado" (change)="updateStatus($event)">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Documento</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Requisición</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Valor</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (document of filteredDocuments(); track document.number) {
+            <tr>
+              <td class="record-number">{{ document.number }}</td>
+              <td>{{ document.type }}</td>
+              <td>{{ document.requisitionNumber }}</td>
+              <td>{{ document.supplierName }}</td>
+              <td>{{ document.issuedAt }}</td>
+              <td>{{ formatCurrency(document.total) }}</td>
+              <td>
+                <span
+                  [class]="'status-badge status-' + statusClass(document.status)"
+                  [attr.aria-label]="'Estado: ' + document.status"
+                >
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ document.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-state" colspan="7">
+                No hay documentos que coincidan con los filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

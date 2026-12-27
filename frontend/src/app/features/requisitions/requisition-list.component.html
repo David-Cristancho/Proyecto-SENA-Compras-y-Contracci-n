@@ -1,0 +1,100 @@
+<section class="data-page" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DE COMPRAS</p>
+      <h1 id="page-title">Requisiciones</h1>
+      <p class="page-description">
+        Consulta las solicitudes internas de compra y revisa su estado.
+      </p>
+    </div>
+    <span class="demo-label">Datos de demostración</span>
+  </div>
+
+  <div class="summary-grid" aria-label="Resumen de requisiciones">
+    <article class="summary-card">
+      <span class="summary-label">Total de requisiciones</span>
+      <strong>{{ requisitions().length }}</strong>
+      <span class="summary-note">Solicitudes registradas</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Pendientes</span>
+      <strong>{{ pendingCount() }}</strong>
+      <span class="summary-note">Esperan revisión</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Aprobadas</span>
+      <strong>{{ approvedCount() }}</strong>
+      <span class="summary-note">Listas para continuar</span>
+    </article>
+  </div>
+
+  <section class="list-card" aria-labelledby="list-title">
+    <div class="list-card-heading">
+      <div>
+        <h2 id="list-title">Solicitudes</h2>
+        <p>Busca por número, solicitante o área.</p>
+      </div>
+      <span class="result-count">{{ filteredRequisitions().length }} resultados</span>
+    </div>
+
+    <div class="filters">
+      <label class="search-field">
+        <span class="visually-hidden">Buscar requisiciones</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar requisición..."
+          aria-label="Buscar requisiciones"
+          (input)="updateSearch($event)"
+        />
+      </label>
+
+      <label class="status-filter">
+        <span class="visually-hidden">Filtrar por estado</span>
+        <select aria-label="Filtrar por estado" (change)="updateStatus($event)">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Número</th>
+            <th scope="col">Solicitante</th>
+            <th scope="col">Área</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Ítems</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (requisition of filteredRequisitions(); track requisition.number) {
+            <tr>
+              <td class="record-number">{{ requisition.number }}</td>
+              <td>{{ requisition.requester }}</td>
+              <td>{{ requisition.area }}</td>
+              <td>{{ requisition.createdAt }}</td>
+              <td>{{ requisition.itemCount }}</td>
+              <td>
+                <span [class]="'status-badge status-' + statusClass(requisition.status)">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ requisition.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-state" colspan="6">
+                No hay requisiciones que coincidan con los filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

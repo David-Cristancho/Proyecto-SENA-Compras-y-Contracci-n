@@ -1,0 +1,262 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  display: flex;
+  width: 252px;
+  flex-direction: column;
+  padding: 24px 16px 18px;
+  background: var(--color-sidebar);
+  color: #e8edf5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 30px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-name small {
+  display: block;
+  margin-top: 2px;
+  color: #aab6c8;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.navigation {
+  display: grid;
+  gap: 5px;
+}
+
+.navigation-heading {
+  margin: 0 10px 8px;
+  color: #8391a7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.navigation-link {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #c4cedc;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+a.navigation-link:hover,
+.navigation-link.active {
+  background: #263650;
+  color: #fff;
+}
+
+.navigation-link.active {
+  box-shadow: inset 3px 0 var(--color-accent);
+}
+
+.navigation-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid #53627a;
+  border-radius: 7px;
+  color: #d7dfeb;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.coming-soon {
+  margin-left: auto;
+  color: #8896aa;
+  font-size: 9px;
+}
+
+.navigation-link.disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 14px 9px 0;
+  border-top: 1px solid #344258;
+  color: #aeb9c8;
+  font-size: 11px;
+}
+
+.environment-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #63c58a;
+  box-shadow: 0 0 0 3px rgb(99 197 138 / 12%);
+}
+
+.main-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex: 1;
+  flex-direction: column;
+  margin-left: 252px;
+}
+
+.topbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 36px;
+  border-bottom: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.topbar-label,
+.topbar-description {
+  margin: 0;
+}
+
+.topbar-label {
+  color: var(--color-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.topbar-description {
+  margin-top: 5px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #445168;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8efff;
+  color: var(--color-accent-dark);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1440px;
+  flex: 1;
+  align-self: center;
+  padding: 34px 36px 48px;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 36px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+  color: #667085;
+  font-size: 10px;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 72px;
+    align-items: center;
+    padding-inline: 8px;
+  }
+
+  .brand {
+    padding-inline: 0;
+  }
+
+  .brand-name,
+  .navigation-heading,
+  .navigation-link > span:not(.navigation-icon),
+  .sidebar-footer > span:not(.environment-indicator) {
+    display: none;
+  }
+
+  .navigation-link {
+    width: 48px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .main-panel {
+    margin-left: 72px;
+  }
+
+  .topbar,
+  .page-content {
+    padding-inline: 20px;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar-description,
+  .user-chip > span:last-child {
+    display: none;
+  }
+
+  .page-content {
+    padding-top: 24px;
+  }
+}
