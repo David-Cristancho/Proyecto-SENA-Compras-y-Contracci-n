@@ -1,0 +1,100 @@
+<section class="data-page" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DE COMPRAS</p>
+      <h1 id="page-title">Cotizaciones</h1>
+      <p class="page-description">Compara las ofertas recibidas para las requisiciones.</p>
+    </div>
+    <span class="demo-label">Datos de demostración</span>
+  </div>
+
+  <div class="summary-grid" aria-label="Resumen de cotizaciones">
+    <article class="summary-card">
+      <span class="summary-label">Total de cotizaciones</span>
+      <strong>{{ quotations().length }}</strong>
+      <span class="summary-note">Ofertas registradas</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Pendientes</span>
+      <strong>{{ pendingCount() }}</strong>
+      <span class="summary-note">En revisión</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Aprobadas</span>
+      <strong>{{ approvedCount() }}</strong>
+      <span class="summary-note">Seleccionadas para continuar</span>
+    </article>
+  </div>
+
+  <section class="list-card" aria-labelledby="list-title">
+    <div class="list-card-heading">
+      <div>
+        <h2 id="list-title">Ofertas recibidas</h2>
+        <p>Busca por número, requisición o proveedor.</p>
+      </div>
+      <span class="result-count">{{ filteredQuotations().length }} resultados</span>
+    </div>
+
+    <div class="filters">
+      <label class="search-field">
+        <span class="visually-hidden">Buscar cotizaciones</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar cotización..."
+          aria-label="Buscar cotizaciones"
+          (input)="updateSearch($event)"
+        />
+      </label>
+      <label class="status-filter">
+        <span class="visually-hidden">Filtrar cotizaciones por estado</span>
+        <select aria-label="Filtrar cotizaciones por estado" (change)="updateStatus($event)">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Cotización</th>
+            <th scope="col">Requisición</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Valor total</th>
+            <th scope="col">Vigencia hasta</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (quotation of filteredQuotations(); track quotation.number) {
+            <tr>
+              <td class="record-number">{{ quotation.number }}</td>
+              <td>{{ quotation.requisitionNumber }}</td>
+              <td>{{ quotation.supplierName }}</td>
+              <td>{{ formatCurrency(quotation.total) }}</td>
+              <td>{{ quotation.validUntil }}</td>
+              <td>
+                <span
+                  [class]="'status-badge status-' + statusClass(quotation.status)"
+                  [attr.aria-label]="'Estado: ' + quotation.status"
+                >
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ quotation.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-state" colspan="6">
+                No hay cotizaciones que coincidan con los filtros.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

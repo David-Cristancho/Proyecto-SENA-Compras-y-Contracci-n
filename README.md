@@ -5,6 +5,8 @@ Sistema web de Compras y Contratación del programa SENA ADSO, ficha 3389018. El
 ## Estructura del repositorio
 
 ```text
+frontend/      Aplicación web Angular
+backend/       API ASP.NET Core en C# y conexión a Azure SQL
 database/
   migrations/  Cambios versionados al esquema
   seeds/       Datos iniciales de referencia
@@ -12,7 +14,11 @@ database/
 docs/          Documentación técnica
 ```
 
-La aplicación y sus pruebas se agregarán cuando comience su desarrollo.
+El frontend y el backend se ejecutan por separado. La API es la única que se conecta a Azure SQL; Angular se comunica con ella por HTTP.
+
+### Iniciar el backend
+
+Consulta [backend/README.md](backend/README.md) para ejecutar la API y configurar Azure SQL mediante .NET User Secrets.
 
 ## Azure SQL
 
