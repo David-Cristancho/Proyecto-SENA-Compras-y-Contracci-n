@@ -1,4 +1,5 @@
 using ComprasContratacion.Api.Infrastructure;
+using ComprasContratacion.Api.Features.Requisitions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddCors(options =>
     });
 });
 builder.Services.AddSingleton<IAzureSqlHealthCheck, AzureSqlHealthCheck>();
+builder.Services.AddScoped<IRequisitionService, RequisitionService>();
 
 var app = builder.Build();
 

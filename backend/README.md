@@ -16,6 +16,7 @@ La primera ejecución restaura los paquetes NuGet. La API inicia en `http://loca
 
 - `GET /api/health`: comprueba que la API está activa; no necesita Azure SQL.
 - `GET /api/health/database`: abre una conexión a Azure SQL y ejecuta `SELECT 1`.
+- `GET /api/requisiciones`: lista las requisiciones existentes con su solicitante y cantidad de ítems.
 
 Prueba la API desde otra terminal:
 
@@ -41,6 +42,14 @@ Invoke-RestMethod http://localhost:5000/api/health/database
 
 La respuesta `503` indica que la API no pudo conectarse; revisa User Secrets, credenciales, firewall y acceso de red.
 
+Prueba el endpoint de requisiciones:
+
+```powershell
+Invoke-RestMethod http://localhost:5000/api/requisiciones
+```
+
+Requiere que Azure SQL esté configurado y accesible. Si la base todavía no está configurada, devuelve `503`; no devuelve datos simulados como si provinieran de SQL.
+
 ## Siguiente etapa
 
-Los endpoints de negocio (requisiciones, proveedores, cotizaciones, aprobaciones y órdenes/contratos) todavía no están implementados. Se agregarán por módulos. La creación y lectura de registros debe quedar protegida por autenticación y autorización antes de conectarse con las pantallas.
+Este es el primer endpoint de negocio y es de solo lectura. La creación de requisiciones y los módulos de proveedores, cotizaciones, aprobaciones y órdenes/contratos todavía no están implementados. Antes de exponer la API fuera del entorno local, hay que agregar autenticación y autorización.
