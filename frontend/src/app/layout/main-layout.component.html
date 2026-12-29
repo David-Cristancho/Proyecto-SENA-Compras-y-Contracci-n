@@ -66,10 +66,15 @@
         <p class="topbar-label">PORTAL DE COMPRAS</p>
         <p class="topbar-description">Sistema interno de adquisiciones</p>
       </div>
-      <div class="user-chip">
-        <span class="user-avatar" aria-hidden="true">JD</span>
-        <span>Usuario de prueba</span>
-      </div>
+      @if (currentUser(); as user) {
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">
+            {{ user.name.slice(0, 2).toUpperCase() }}
+          </span>
+          <span>{{ user.name }}</span>
+          <button type="button" (click)="logout()">Salir</button>
+        </div>
+      }
     </header>
 
     <main class="page-content">
