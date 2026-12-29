@@ -17,6 +17,7 @@ La primera ejecución restaura los paquetes NuGet. La API inicia en `http://loca
 - `GET /api/health`: comprueba que la API está activa; no necesita Azure SQL.
 - `GET /api/health/database`: abre una conexión a Azure SQL y ejecuta `SELECT 1`.
 - `GET /api/requisiciones`: lista las requisiciones existentes con su solicitante y cantidad de ítems.
+- `POST /api/auth/login`: valida correo y contraseña y devuelve un token JWT.
 
 Prueba la API desde otra terminal:
 
@@ -49,6 +50,20 @@ Invoke-RestMethod http://localhost:5000/api/requisiciones
 ```
 
 Requiere que Azure SQL esté configurado y accesible. Si la base todavía no está configurada, devuelve `503`; no devuelve datos simulados como si provinieran de SQL.
+
+## Autenticación
+
+El login requiere una cuenta activa en `dbo.Usuarios` y un `PasswordHash` compatible con
+`Microsoft.AspNetCore.Identity.PasswordHasher`. Las credenciales no se almacenan en la API ni se incluyen en Git.
+
+La clave de firma JWT se guarda localmente con User Secrets:
+
+```powershell
+dotnet user-secrets set "Jwt:Key" "UNA_CLAVE_LARGA_Y_ALEATORIA" --project .\backend\ComprasContratacion.Api.csproj
+```
+
+La API expira el token según `Jwt:ExpirationMinutes`, que está configurado en 60 minutos. `GET /api/requisiciones`
+requiere un bearer token válido.
 
 ## Siguiente etapa
 

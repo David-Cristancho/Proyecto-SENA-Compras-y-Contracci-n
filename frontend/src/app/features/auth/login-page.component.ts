@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from './auth.service';
 
 @Component({
@@ -12,6 +13,7 @@ import { AuthService } from './auth.service';
 export class LoginPageComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected readonly loginForm = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -40,8 +42,17 @@ export class LoginPageComponent {
       return;
     }
 
-    this.authService.login(this.loginForm.getRawValue()).subscribe((result) => {
-      this.notice.set(result.message);
+    this.authService.login(this.loginForm.getRawValue()).subscribe({
+      next: () => {
+        void this.router.navigate(['/requisiciones']);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.notice.set(
+          error.status === 401
+            ? 'Correo o contraseña incorrectos.'
+            : 'No fue posible iniciar sesión. Inténtalo nuevamente.',
+        );
+      },
     });
   }
 }

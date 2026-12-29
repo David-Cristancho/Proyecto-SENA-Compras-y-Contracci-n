@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ComprasContratacion.Api.Features.Requisitions;
 
 [ApiController]
 [Route("api/requisiciones")]
+[Authorize]
 public sealed class RequisitionsController(
     IRequisitionService requisitionService,
     ILogger<RequisitionsController> logger) : ControllerBase
